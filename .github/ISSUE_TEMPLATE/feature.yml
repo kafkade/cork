@@ -1,0 +1,22 @@
+name: Feature request
+description: Describe a distraction or focus problem and an improvement.
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What pulls you away, or what's missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Proposed change and alternatives
+    validations:
+      required: true
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Privacy and calm
+      description: Does it need data off the device, an account, or pressure mechanics? Say why if so.

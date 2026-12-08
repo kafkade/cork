@@ -1,0 +1,29 @@
+name: Bug report
+description: Something doesn't work, or a block won't end.
+labels: [bug, triage]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: stranded
+    attributes:
+      label: Are you stuck behind a shield right now?
+      options: ["No", "Yes, and Stop all didn't help"]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: iOS version and cork build
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Please don't share which apps you block or your usage figures.

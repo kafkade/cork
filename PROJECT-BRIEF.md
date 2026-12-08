@@ -59,8 +59,9 @@ The repository is public at `kafkade/cork`, managed by `github-infra/repos/cork`
 
 ## Open questions
 
-1. Bundle identifier (`com.kafkade.cork` proposed; permanent once chosen).
+1. Bundle identifier (`com.kafkade.cork` proposed; permanent once chosen), decided in
+   [#3](https://github.com/kafkade/cork/issues/3).
 2. Encrypting local history at rest (SQLCipher as in rook, or OS file protection
-   only, given the store holds no app names, only opaque tokens).
-3. Which macOS blocking mechanism to research for 2.0.
-4. The privacy promise in `PRODUCT.md` is draft copy, not approved.
+   only, given the store holds no app names, only opaque tokens): [#22](https://github.com/kafkade/cork/issues/22).
+3. Which macOS blocking mechanism to research for 2.0: [#24](https://github.com/kafkade/cork/issues/24).
+4. The privacy promise in `PRODUCT.md` is draft copy, not approved: [#23](https://github.com/kafkade/cork/issues/23).

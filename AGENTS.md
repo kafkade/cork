@@ -81,6 +81,11 @@ the matching change in github-infra, or PRs are blocked. Always flag it. Node is
 pinned in `.node-version`, `package.json`, and the workflow (with its checksum);
 change all three together.
 
+`package.json` overrides `katex` to `^0.18.2` (a low-severity advisory below 0.18.2):
+`markdownlint-cli2` 0.24.2 reaches it through `micromark-extension-math`, which still
+pins `katex@^0.16`, so Dependabot can't update it. Remove the override once
+`micromark-extension-math` accepts a patched KaTeX.
+
 Actions are SHA-pinned and limited to an allowlist (`actions/checkout`). Run tools as
 shell steps with locked versions rather than adding new actions.
 

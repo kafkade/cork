@@ -1,6 +1,6 @@
 # ADR 0003: Rust core boundary
 
-Status: Proposed. Date: 2026-12-07.
+Status: Accepted. Date: 2026-12-07.
 
 ## Context
 

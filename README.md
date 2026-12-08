@@ -1,4 +1,11 @@
-# cork
+<!-- markdownlint-disable MD033 MD041 -->
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="brand/assets/cork-lockup-horizontal-night.svg">
+    <img alt="cork" src="brand/assets/cork-lockup-horizontal-paper.svg" width="300">
+  </picture>
+</h1>
+<!-- markdownlint-enable MD033 MD041 -->
 
 > Put space between you and your phone. A calm, private, free, and open-source
 > distraction blocker and focus timer for iPhone, by kafkade.
@@ -28,7 +35,8 @@ no tracking; Apple gives the cork app only opaque tokens for the apps you pick.
 | [docs/roadmap.md](docs/roadmap.md) | Alpha, Beta, 1.0, and later |
 | [docs/adr/](docs/adr/) | Architecture decisions |
 | [docs/naming.md](docs/naming.md) | How the name was chosen |
-| [brand/explorations/](brand/explorations/01-concepts/README.md) | Logo concept rounds |
+| [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
+| [brand/explorations/](brand/explorations/README.md) | Logo concept rounds |
 
 ## License
 

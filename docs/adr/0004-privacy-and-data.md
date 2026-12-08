@@ -1,6 +1,6 @@
 # ADR 0004: Privacy and data
 
-Status: Proposed. Date: 2026-12-07.
+Status: Accepted. Date: 2026-12-07.
 
 ## Decision
 

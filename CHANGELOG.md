@@ -8,4 +8,6 @@ All notable changes to this project are documented here. The format follows
 
 ### Added
 
-- Concept, proposed architecture, draft roadmap, and ADRs 0001–0006 (Proposed).
+- Concept, planned architecture, roadmap, and ADRs 0001–0006 (accepted 2026-12-07).
+- The cork mark and brand assets: the feed's scroll, interrupted by the ember dot, on
+  stone.

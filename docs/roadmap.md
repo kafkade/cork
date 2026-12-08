@@ -1,8 +1,8 @@
-# Roadmap (draft)
+# Roadmap
 
-Stages follow [ADR 0001](adr/0001-release-stages-and-roadmap.md) (Proposed). Once it
-is accepted, each stage becomes a GitHub milestone with an ordered tracking issue,
-and each item below becomes one PR-sized issue. GitHub will then be the source of
+Stages follow [ADR 0001](adr/0001-release-stages-and-roadmap.md) (Accepted). Each
+stage becomes a GitHub milestone with an ordered tracking issue, and each item below
+becomes one PR-sized issue. GitHub will then be the source of
 truth for status; this file stays a summary.
 
 ## Alpha: Daily driver

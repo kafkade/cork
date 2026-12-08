@@ -1,6 +1,6 @@
 # ADR 0002: Screen Time APIs are the only blocking mechanism on iPhone
 
-Status: Proposed. Date: 2026-12-07.
+Status: Accepted. Date: 2026-12-07.
 
 ## Context
 

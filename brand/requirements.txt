@@ -1,0 +1,3 @@
+# The shared generator from kafkade/brand, pinned by commit; it brings fontTools (pinned).
+# Move the pin in its own PR and review the diff of the generated files.
+kafkade-brand @ git+https://github.com/kafkade/brand@6eac2b49732adf31919936f51240380328c5fa3b

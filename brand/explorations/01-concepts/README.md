@@ -48,4 +48,4 @@ only once the mark is final.
 
 ## Next
 
-Pick two or three shapes to refine; the maintainer chooses.
+Superseded by [round 2](../02-directions/README.md), which tries new directions.

@@ -1,6 +1,6 @@
-# Architecture (proposed)
+# Architecture
 
-Status: proposed, 2026-12-07. Nothing here is built yet. Decisions are recorded in
+Status: planned, 2026-12-07. Nothing here is built yet. Decisions are recorded in
 [ADRs](adr/); this page shows how they fit together.
 
 ## Targets

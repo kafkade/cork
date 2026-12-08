@@ -1,6 +1,6 @@
 # ADR 0001: Release stages and roadmap ordering
 
-Status: Proposed. Date: 2026-12-07.
+Status: Accepted. Date: 2026-12-07.
 
 ## Context
 

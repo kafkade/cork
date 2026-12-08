@@ -1,6 +1,6 @@
 # ADR 0005: Task integrations
 
-Status: Proposed. Date: 2026-12-07. Target: Beta.
+Status: Accepted. Date: 2026-12-07. Target: Beta.
 
 ## Context
 

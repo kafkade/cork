@@ -2,7 +2,7 @@
 
 ## Platform
 
-ios (macOS in a later stage)
+ios
 
 ## Stack
 

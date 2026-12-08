@@ -40,21 +40,27 @@ Stage: **concept**. There is no app code yet.
   transmits user data ([ADR 0004](docs/adr/0004-privacy-and-data.md)).
 - **Repository operations:** agents prepare files only. The maintainer creates
   `kafkade/cork`, pushes, and applies `github-infra/repos/cork`.
-- **Brand:** follows the kafkade app system. Colours beyond the registry's
-  candidates are being explored.
+- **Brand:** follows the kafkade app system. On 2026-12-07 the maintainer chose the
+  mark, the feed's scroll interrupted by the ember dot, on stone `#B7B5AC` (Flexoki
+  base-300), the family's light neutral beside kento's sumi
+  ([brand/brand-guidelines.md](brand/brand-guidelines.md); rounds in
+  [brand/explorations/](brand/explorations/README.md)). This needs the family rule
+  amended in `kafkade/brand` to allow one dark and one light neutral.
 
-## Proposed, awaiting approval
+## Accepted ADRs
 
-ADRs 0001–0006 are **Proposed**: release stages, Screen Time as the only iPhone
-blocking mechanism, the Rust core boundary, privacy and data, task integrations, and
-rule precedence. The roadmap in [docs/roadmap.md](docs/roadmap.md) is a draft until
-ADR 0001 is accepted and its milestones exist on GitHub.
+On 2026-12-07 the maintainer accepted ADRs 0001–0006: release stages, Screen Time as
+the only iPhone blocking mechanism, the Rust core boundary, privacy and data, task
+integrations, and rule precedence. The stages in [docs/roadmap.md](docs/roadmap.md)
+become GitHub milestones; until they exist, the roadmap file is the plan.
+
+The repository is public at `kafkade/cork`, managed by `github-infra/repos/cork`, with
+`CI Pass` required on `main`.
 
 ## Open questions
 
-1. Mark and tile colour (logo concept round 1 is in `brand/explorations/`).
-2. Bundle identifier (`com.kafkade.cork` proposed; permanent once chosen).
-3. Encrypting local history at rest (SQLCipher as in rook, or OS file protection
+1. Bundle identifier (`com.kafkade.cork` proposed; permanent once chosen).
+2. Encrypting local history at rest (SQLCipher as in rook, or OS file protection
    only, given the store holds no app names, only opaque tokens).
-4. Which macOS blocking mechanism to research for 2.0.
-5. The privacy promise in `PRODUCT.md` is draft copy, not approved.
+3. Which macOS blocking mechanism to research for 2.0.
+4. The privacy promise in `PRODUCT.md` is draft copy, not approved.

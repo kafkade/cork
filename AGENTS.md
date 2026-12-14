@@ -5,7 +5,8 @@
 Read [PROJECT-BRIEF.md](PROJECT-BRIEF.md) before starting work. It records what the
 maintainer has decided; this file defines how agents work. Keep both consistent when
 the maintainer approves a change. This is the only agent-instruction file; do not add
-tool-specific copies such as `.github/copilot-instructions.md`.
+tool-specific copies such as `.github/copilot-instructions.md`. `CLAUDE.md` exists only
+to import this file for Claude Code (`@AGENTS.md`); never add instructions to it.
 
 Do not turn a recommendation into a decision. Ask before resolving choices that
 materially affect scope, architecture, privacy, or what gets blocked.
@@ -54,6 +55,59 @@ See [docs/architecture.md](docs/architecture.md).
 - **Usage data** stays inside the DeviceActivityReport extension. Never copy it to
   the App Group, app storage, or Rust.
 
+## Spec-Driven Workflow
+
+cork uses [Spec Kit](https://github.com/github/spec-kit) v1.5.0 with the kafkade
+preset (`presets/kafkade` in `kafkade/agentkit`), adopted 2026-12-13.
+`.specify/memory/constitution.md` points back to this file; this file stays
+authoritative. The Claude integration's skills in `.claude/skills/` serve both Claude
+Code and Copilot CLI.
+
+Choose the lightest layer that is safe:
+
+1. **Release contract:** requirement IDs in
+   [docs/release-alpha.md](docs/release-alpha.md). Scope changes need maintainer
+   approval and matching updates to the roadmap and milestone.
+2. **Issue:** the default for one PR-sized change, with scope, requirement IDs, and
+   acceptance criteria.
+3. **Spec Kit feature** in `specs/NNN-short-name/`, created with `/speckit-specify`,
+   `/speckit-plan`, `/speckit-tasks`, and `/speckit-implement`. Required when a change
+   touches persisted data or formats (the policy snapshot, session history and its
+   migrations); encryption, recovery, or sync; the UniFFI surface; adds a user
+   journey; spans several PRs; or has open decisions with real trade-offs.
+4. **ADR** in `docs/adr/` for lasting trade-offs found while planning; `Proposed`
+   until the maintainer accepts it.
+
+Run one Spec Kit command per maintainer request, then stop. The maintainer accepts the
+spec before planning and the plan before tasks, and separately authorizes
+implementation. Record an approval in an artifact's Approval table only when the
+maintainer states it. Optional `/speckit-clarify`, `/speckit-analyze`, and
+`/speckit-checklist` runs do not replace approval.
+
+Spec Kit's Git extension is not installed; do not install it. Do not edit generated
+files under `.specify/` or `.claude/skills/` by hand; change the preset in agentkit
+and update it with `specify preset update`. Spec Kit's scripts need a Python with
+PyYAML: if a command reports that PyYAML is required, set `SPECKIT_PYTHON_EXECUTABLE`
+as the preset README describes rather than installing packages into the system
+Python.
+
+## Specs and releases
+
+A spec is not a release. Specs and issues add user-facing entries under `Unreleased`
+in `CHANGELOG.md` as they merge. The maintainer cuts a release when a coherent set is
+ready (a roadmap stage from [ADR 0001](docs/adr/0001-release-stages-and-roadmap.md),
+or a build worth installing); cork has no release procedure beyond that yet. Choose
+the bump from what accumulated:
+
+- Before 1.0: features or incompatible changes bump the minor version; fixes-only
+  releases bump the patch.
+- From 1.0: Semantic Versioning, with incompatible changes as major.
+
+Release notes name the specs they include and call out persisted format changes that
+older builds can't read. The policy snapshot version
+([ADR 0003](docs/adr/0003-rust-core-boundary.md)) and, once it exists, the session
+history schema version stay independent of the app version.
+
 ## Git policy
 
 - **Agents never commit, push, branch, merge, rebase, reset, revert, cherry-pick,
@@ -77,9 +131,11 @@ Repository settings, labels, and branch protection are managed with OpenTofu in
 `kafkade/github-infra` (`repos/cork/`). The aggregate **`CI Pass`** job in
 `.github/workflows/ci.yml` is the intended required check; child jobs can change as
 long as they stay in its `needs`. Renaming `CI Pass`, or adding a required check, needs
-the matching change in github-infra, or PRs are blocked. Always flag it. Node is
-pinned in `.node-version`, `package.json`, and the workflow (with its checksum);
-change all three together.
+the matching change in github-infra, or PRs are blocked. Always flag it. CI has no
+path routing yet: every change runs Markdown lint, so Spec Kit paths (`specs/`,
+`.specify/`, `.claude/`) are documentation-only. Lint covers `specs/` but not the
+generated `.specify/` and `.claude/` files. Node is pinned in `.node-version`,
+`package.json`, and the workflow (with its checksum); change all three together.
 
 `package.json` overrides `katex` to `^0.18.2` (a low-severity advisory below 0.18.2):
 `markdownlint-cli2` 0.24.2 reaches it through `micromark-extension-math`, which still

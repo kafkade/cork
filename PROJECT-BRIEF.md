@@ -40,6 +40,10 @@ Stage: **concept**. There is no app code yet.
   transmits user data ([ADR 0004](docs/adr/0004-privacy-and-data.md)).
 - **Repository operations:** agents prepare files only. The maintainer creates
   `kafkade/cork`, pushes, and applies `github-infra/repos/cork`.
+- **Workflow (2026-12-13):** spec-driven development with Spec Kit and the kafkade
+  preset ([AGENTS.md](AGENTS.md#spec-driven-workflow)). The Alpha scope contract with
+  requirement IDs is [docs/release-alpha.md](docs/release-alpha.md), a draft awaiting
+  approval.
 - **Brand:** follows the kafkade app system. On 2026-12-07 the maintainer chose the
   mark, the feed's scroll interrupted by the ember dot, on stone `#B7B5AC` (Flexoki
   base-300), the family's light neutral beside kento's sumi

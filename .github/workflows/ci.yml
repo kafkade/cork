@@ -41,20 +41,48 @@ jobs:
       - run: npm ci --ignore-scripts --no-fund --no-audit
       - run: npm run lint:markdown
 
+  rust:
+    name: Rust
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The runner's rustup installs the toolchain pinned in rust-toolchain.toml.
+      - run: rustup show
+      - run: bash scripts/check-rust.sh
+
+  corkkit:
+    name: CorkKit
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Show toolchains
+        run: |
+          xcodebuild -version
+          rustup show
+          xcrun simctl list runtimes
+      - run: bash scripts/build-corkkit.sh simulator
+      - run: bash scripts/test-corkkit.sh
+
   ci-pass:
     name: CI Pass
     if: always()
-    needs: [markdown]
+    needs: [markdown, rust, corkkit]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Fail unless every needed job succeeded
         env:
-          MARKDOWN: ${{ needs.markdown.result }}
           RESULTS: ${{ join(needs.*.result, ' ') }}
         run: |
-          echo "markdown: $MARKDOWN; all: $RESULTS"
-          [[ "$MARKDOWN" == "success" ]] || exit 1
+          echo "results: $RESULTS"
           [[ -n "$RESULTS" ]] || exit 1
           for result in $RESULTS; do
             [[ "$result" == "success" ]] || exit 1

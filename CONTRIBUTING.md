@@ -25,4 +25,12 @@ Keep it on device, calm, and impossible to get stuck in. See
 ```sh
 npm ci --ignore-scripts --no-fund --no-audit
 npm run lint:markdown
+bash scripts/check-rust.sh
+bash scripts/build-corkkit.sh
+bash scripts/test-corkkit.sh
 ```
+
+The Rust checks run on any host with rustup, which installs the toolchain pinned in
+`rust-toolchain.toml`. Building and testing `CorkKit` needs Apple Silicon macOS and
+Xcode with the iOS 26.5 simulator runtime; set `CORK_SIMULATOR` to choose the
+simulator by name.

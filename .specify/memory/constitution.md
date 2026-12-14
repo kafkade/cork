@@ -1,13 +1,3 @@
-<!--
-Sync Impact Report (remove before committing)
-- Version change: template → 1.0.0 (initial adoption, kafkade preset 1.1.0)
-- Modified principles: none (preset principles I–VI kept verbatim)
-- Added sections: Product truth and scope filled; Principle sections listed
-- Removed sections: none
-- Follow-up TODOs: docs/release-alpha.md is a draft; its requirement IDs stay
-  provisional until the maintainer accepts it (no constitution change needed then)
--->
-
 # cork Constitution
 
 This constitution adopts the repository's agent instructions instead of

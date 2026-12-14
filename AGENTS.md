@@ -13,8 +13,9 @@ materially affect scope, architecture, privacy, or what gets blocked.
 
 ## Current state
 
-- Concept stage. No Xcode project or Rust crates yet; the first alpha issues create
-  them ([docs/roadmap.md](docs/roadmap.md)).
+- Concept stage, foundations in progress. The Rust workspace (`crates/cork-core`,
+  `crates/cork-ffi`) and the `apple/CorkKit` Swift package exist; there is no Xcode
+  project or app yet ([docs/roadmap.md](docs/roadmap.md)).
 - **cork** is lowercase everywhere: wordmark, display name, docs, and prose, even
   at the start of a sentence. The endorsement line is **by kafkade**.
 - iPhone first. Never add Mac destinations to the iPhone target; the Mac app is a
@@ -69,7 +70,8 @@ Choose the lightest layer that is safe:
    [docs/release-alpha.md](docs/release-alpha.md). Scope changes need maintainer
    approval and matching updates to the roadmap and milestone.
 2. **Issue:** the default for one PR-sized change, with scope, requirement IDs, and
-   acceptance criteria.
+   acceptance criteria. The feature form's "Needs a spec?" checklist lists the
+   triggers for layer 3; confirm it during triage.
 3. **Spec Kit feature** in `specs/NNN-short-name/`, created with `/speckit-specify`,
    `/speckit-plan`, `/speckit-tasks`, and `/speckit-implement`. Required when a change
    touches persisted data or formats (the policy snapshot, session history and its
@@ -131,11 +133,14 @@ Repository settings, labels, and branch protection are managed with OpenTofu in
 `kafkade/github-infra` (`repos/cork/`). The aggregate **`CI Pass`** job in
 `.github/workflows/ci.yml` is the intended required check; child jobs can change as
 long as they stay in its `needs`. Renaming `CI Pass`, or adding a required check, needs
-the matching change in github-infra, or PRs are blocked. Always flag it. CI has no
-path routing yet: every change runs Markdown lint, so Spec Kit paths (`specs/`,
-`.specify/`, `.claude/`) are documentation-only. Lint covers `specs/` but not the
-generated `.specify/` and `.claude/` files. Node is pinned in `.node-version`,
-`package.json`, and the workflow (with its checksum); change all three together.
+the matching change in github-infra, or PRs are blocked. Always flag it. The child
+jobs are `Markdown`, `Rust` (Linux), and `CorkKit` (macOS, iOS simulator). CI has no
+path routing yet: every change runs all three, and Spec Kit paths (`specs/`,
+`.specify/`, `.claude/`) need nothing beyond Markdown lint. Lint covers `specs/` but
+not the generated `.specify/` and `.claude/` files. Node is pinned in
+`.node-version`, `package.json`, and the workflow (with its checksum); change all
+three together. Rust is pinned by `rust-toolchain.toml` and `Cargo.lock`, and the
+`CorkKit` job selects Xcode by path; it installs nothing else.
 
 `package.json` overrides `katex` to `^0.18.2` (a low-severity advisory below 0.18.2):
 `markdownlint-cli2` 0.24.2 reaches it through `micromark-extension-math`, which still
@@ -155,4 +160,15 @@ Architecture decisions live in `docs/adr/NNNN-short-title.md` with a status
 ```sh
 npm ci --ignore-scripts --no-fund --no-audit
 npm run lint:markdown
+bash scripts/check-rust.sh            # fmt, clippy -D warnings, tests (any host)
+bash scripts/build-corkkit.sh         # Apple Silicon macOS: bindings + CorkFFI.xcframework
+bash scripts/test-corkkit.sh          # CorkKit tests on an iOS 26.5 simulator
 ```
+
+`CORK_SIMULATOR` picks the simulator by name (default `iPhone 17 Pro`). Other
+kafkade projects share that simulator, so run cork's tests on a dedicated one, for
+example one created with
+`xcrun simctl create "cork iPhone 17 Pro" "iPhone 17 Pro" com.apple.CoreSimulator.SimRuntime.iOS-26-5`.
+Generated bindings, `CorkFFI.xcframework`, and `target/` are ignored; never commit
+them ([ADR 0007](docs/adr/0007-core-errors-and-panics.md) covers the core's error
+rules).

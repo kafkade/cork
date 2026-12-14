@@ -58,6 +58,10 @@ the only iPhone blocking mechanism, the Rust core boundary, privacy and data, ta
 integrations, and rule precedence. The stages in [docs/roadmap.md](docs/roadmap.md)
 become GitHub milestones; until they exist, the roadmap file is the plan.
 
+On 2026-12-14 the maintainer accepted [ADR 0007](docs/adr/0007-core-errors-and-panics.md):
+every core export returns a `Result`, and a Rust panic makes the core unavailable for
+the rest of the process instead of crashing the app.
+
 The repository is public at `kafkade/cork`, managed by `github-infra/repos/cork`, with
 `CI Pass` required on `main`.
 

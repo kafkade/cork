@@ -20,3 +20,18 @@ body:
     attributes:
       label: Privacy and calm
       description: Does it need data off the device, an account, or pressure mechanics? Say why if so.
+  - type: checkboxes
+    id: needs-spec
+    attributes:
+      label: Needs a spec?
+      description: >-
+        Tick any that apply. Any tick means the change gets a Spec Kit spec in
+        `specs/` before implementation (see AGENTS.md, "Spec-Driven Workflow");
+        none means the issue is enough. Maintainers confirm this during triage.
+      options:
+        - label: Touches persisted data or formats (the policy snapshot, session history, migrations)
+        - label: Touches encryption, recovery, or sync
+        - label: Changes the Rust–Swift (UniFFI) boundary
+        - label: Adds a user journey
+        - label: Spans several pull requests
+        - label: Has open decisions with real trade-offs

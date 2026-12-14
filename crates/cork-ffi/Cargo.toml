@@ -1,0 +1,26 @@
+[package]
+name = "cork-ffi"
+description = "UniFFI exports of cork-core for CorkKit."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[features]
+bindgen = ["uniffi/cli"]
+# Test-only exports that fail and panic on purpose; app builds leave this off.
+probes = []
+
+[[bin]]
+name = "uniffi-bindgen"
+path = "src/bin/uniffi-bindgen.rs"
+required-features = ["bindgen"]
+
+[dependencies]
+cork-core.workspace = true
+thiserror.workspace = true
+uniffi.workspace = true

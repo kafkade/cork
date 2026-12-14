@@ -149,17 +149,17 @@ No violations to justify.
 
 | Criterion | Command or procedure | Result | Evidence |
 | --- | --- | --- | --- |
-| FR-001 | `bash scripts/check-rust.sh` on Linux (CI `Rust`) and macOS; `cargo tree -p cork-core` shows no `uniffi` and no I/O crates | Pass (local); CI pending | `check-rust.sh` exit 0 on macOS; `cargo tree -p cork-core` has 0 `uniffi` lines; Linux runs in CI `Rust` on first push |
+| FR-001 | `bash scripts/check-rust.sh` on Linux (CI `Rust`) and macOS; `cargo tree -p cork-core` shows no `uniffi` and no I/O crates | Pass | `check-rust.sh` exit 0 on macOS; `cargo tree -p cork-core` has 0 `uniffi` lines; CI `Rust` job on Linux passed on PR #29 ([run](https://github.com/kafkade/cork/actions/runs/49239054179)) |
 | FR-002 | `CorkCoreTests` version round trip and typed error (`bash scripts/test-corkkit.sh`) | Pass | `testVersionRoundTrip`, `testCoreErrorsArriveTyped` passed on iOS 26.5 simulator (2026-12-14, Xcode 27.2, macOS arm64) |
 | FR-003 | Review `CorkCore.swift`: one non-main actor, synchronous core calls; tests "off the main actor" and "serialized calls" | Pass | `CorkCore` is a non-main actor calling synchronously; `testCallsRunOffTheMainActor`, `testConcurrentCallsAreSerialized` (max overlap 1 across 50 calls) passed |
 | FR-004 | `CorkCoreTests` "panic disables the core"; `Cargo.toml` release profile has no `panic = "abort"` | Pass | `testPanicMakesTheCoreUnavailable` passed; it fails when the latch is removed (mutation check); `Cargo.toml` release profile has no `panic` key |
 | FR-005 | `bash scripts/build-corkkit.sh simulator` on a clean clone, then `git status --short` shows no generated files | Pass | `build-corkkit.sh simulator` on a fresh copy, then `git status --short --ignored` shows `Generated/`, `CorkFFI.xcframework/`, `target/` only as ignored |
-| FR-006 | CI run on the PR: `Rust`, `CorkKit`, and `CI Pass` pass; `needs: [markdown, rust, corkkit]` | Blocked: first CI run needs the maintainer's push | `ci.yml` has `rust` and `corkkit` in `CI Pass` `needs`; `actionlint` clean; `macos-26` Xcode 26.6 path unproven until the run |
+| FR-006 | CI run on the PR: `Rust`, `CorkKit`, and `CI Pass` pass; `needs: [markdown, rust, corkkit]` | Pass | PR #29 CI: `Markdown`, `Rust`, `CorkKit` (macos-26, Xcode 26.6), and `CI Pass` all passed ([run](https://github.com/kafkade/cork/actions/runs/49239054179)) |
 | FR-007 | `grep -n "uses:" .github/workflows/ci.yml` shows only `actions/checkout` at its pinned SHA; no download steps added | Pass | `grep uses:` shows only `actions/checkout@3d3c42e…` (3×); no new download steps |
 | FR-008 | `Package.swift` declares only `.iOS("26.5")`; no macOS destination | Pass | `Package.swift` `platforms: [.iOS("26.5")]` only |
 | FR-009 | `npm run lint:markdown`; review of `AGENTS.md`, `CONTRIBUTING.md`, `docs/architecture.md` | Pass | `AGENTS.md` (Current state, CI, Validate), `CONTRIBUTING.md` (Checks), `docs/architecture.md` (Targets, Core boundary) updated; `npm run lint:markdown` 0 issues |
 | SC-001 | Fresh clone: `check-rust.sh`, `build-corkkit.sh`, `test-corkkit.sh` (three commands) | Pass | Fresh copy without generated files: `check-rust.sh`, `build-corkkit.sh simulator`, `test-corkkit.sh` all succeeded (2026-12-14, Xcode 27.2, macOS arm64) |
-| SC-002 | Same as FR-002 and FR-004, locally and in CI | Pass (local); CI pending | Five Swift tests pass in two passes; Rust probe tests pass |
+| SC-002 | Same as FR-002 and FR-004, locally and in CI | Pass | Five Swift tests pass in two passes and the Rust probe tests pass, locally and in PR #29's `Rust` and `CorkKit` jobs ([run](https://github.com/kafkade/cork/actions/runs/49239054179)) |
 | SC-003 | `needs` and result check in `ci.yml`; maintainer pushes a throwaway failing commit (agents can't push) | Pass (local simulation); push check pending | `CI Pass` step run locally: all `success` exits 0; `failure`, `skipped`, `cancelled`, or empty exits 1. A throwaway failing push by the maintainer is still to do |
 | SC-004 | Same as FR-007 | Pass | Same as FR-007 |
 | SC-005 | `CorkCoreTests` "off the main actor" | Pass | `testCallsRunOffTheMainActor` passed |

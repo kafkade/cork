@@ -181,6 +181,6 @@ then US3.
 
 ## Phase N+1: Verification and documentation
 
-- [x] TV01 Fill the plan's Verification table with each command, result, and evidence (verified: plan Verification table filled; FR-006 blocked on the first CI run, SC-003 push check pending)
+- [x] TV01 Fill the plan's Verification table with each command, result, and evidence (verified: plan Verification table filled; FR-006 passed in PR #29 CI; SC-003 push check pending)
 - [x] TV02 Update directly related documentation and the changelog's Unreleased section (verified: AGENTS.md, CONTRIBUTING.md, docs/architecture.md updated; no CHANGELOG entry because nothing is user-facing (AGENTS.md))
 - [x] TV03 Update the release contract or issue checklists only as far as the evidence supports (verified: no change: docs/release-alpha.md is still a draft and agents don't edit issues; #2's Done-when is met locally, CI pending)

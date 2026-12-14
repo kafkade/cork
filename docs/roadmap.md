@@ -9,7 +9,7 @@ PR-sized issue. GitHub is the source of truth for status; this file is a summary
 Personal daily use on the maintainer's iPhone with development signing. The order
 proves the risky platform behaviour on a real device before building features on it.
 
-[Milestone](https://github.com/kafkade/cork/milestone/1) · tracking issue [#26](https://github.com/kafkade/cork/issues/26)
+[Milestone](https://github.com/kafkade/cork/milestone/1) · tracking issue [#26](https://github.com/kafkade/cork/issues/26) · scope and requirement IDs in [release-alpha.md](release-alpha.md) (draft)
 
 ### Foundations and device proof
 

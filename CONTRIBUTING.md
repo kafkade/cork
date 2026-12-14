@@ -11,6 +11,10 @@ Keep it on device, calm, and impossible to get stuck in. See
 
 ## Pull requests
 
+- Start from an issue. Changes that touch persisted data or formats, the Rust–Swift
+  boundary, or several PRs get a Spec Kit spec in `specs/` first; see
+  [AGENTS.md](AGENTS.md#spec-driven-workflow). Cite the requirement IDs from
+  [docs/release-alpha.md](docs/release-alpha.md).
 - Title in conventional-commit form: `feat(blocking): …`, `fix(focus): …`, `docs: …`.
 - Fill in the pull request template, including how you verified the change.
 - Add user-facing changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md).

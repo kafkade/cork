@@ -1,10 +1,11 @@
 # Alpha release scope: source of truth
 
-**Status:** Draft, not approved. Proposed 2026-12-13 for the maintainer's review.
-Until the maintainer accepts it, its requirement IDs are provisional and
-[docs/roadmap.md](roadmap.md) remains the plan. This file restates the Alpha scope
-approved in [ADR 0001](adr/0001-release-stages-and-roadmap.md), the other accepted
-ADRs, and the acceptance criteria of the Alpha milestone issues; it adds no scope.
+**Status:** Approved by the maintainer on 2026-12-27 (proposed 2026-12-13). The
+requirement IDs are stable. This file restates the Alpha scope approved in
+[ADR 0001](adr/0001-release-stages-and-roadmap.md), the other accepted ADRs, and the
+acceptance criteria of the Alpha milestone issues; it adds no scope. Each issue lists
+its requirement IDs in a Delivery section, and issues labelled `spec` go through a
+Spec Kit feature.
 GitHub milestone: [Alpha: Daily driver](https://github.com/kafkade/cork/milestone/1);
 tracking issue [#26](https://github.com/kafkade/cork/issues/26).
 
@@ -50,7 +51,7 @@ From [docs/concept.md](concept.md#main-flows):
 
 | ID | Requirement | Acceptance | Source |
 | --- | --- | --- | --- |
-| R-01 | Screen Time authorization (J1) | Individual FamilyControls authorization. If declined: explain, offer to retry, and keep focus cycles usable without blocking. | concept (First run), ADR 0002, #4 |
+| R-01 | Screen Time authorization (J1) | Individual FamilyControls authorization. If declined: explain, offer to retry, and keep focus cycles usable without blocking. | concept (First run), ADR 0002, #4, #35 |
 | R-02 | Groups (J1) | Create, rename, edit in Apple's picker, and delete groups of apps, categories, and websites; deleting clears every rule that uses the group. Each group is block or pause. Tokens are stored opaque. | #11 |
 | R-03 | Rules and precedence | One store per rule; overlapping sessions and schedules combine (most restrictive wins) and ending one never lifts another; duplicate, late, reversed, or missed callbacks converge on the state valid now. | ADR 0006, #10 |
 | R-04 | Focus sessions (J2) | Presets of 25, 50, and 90 minutes plus custom; shields apply at once; a Live Activity shows the time left; early end with a short confirmation. | #12 |
@@ -58,7 +59,7 @@ From [docs/concept.md](concept.md#main-flows):
 | R-06 | Schedules (J3) | Weekly windows by day, start, and end, including windows that cross midnight; next start and end on the home screen; the 20-activity budget refuses a 21st rule with a clear message. | #14, ADR 0006 |
 | R-07 | Pause before opening (J4) | The shield's button opens cork's pause screen: breathing, an optional one-line intention, then "Open for N minutes" or "Not now". Passes apply only to individually chosen apps and ship only if #7 proves re-shielding on device; otherwise the pause ends in "Not now" or a manual unblock. | #15, #7, ADR 0006 |
 | R-08 | Pomodoro cycles (J5) | 25/5 with a long break every 4 by default; blocking during work; the Live Activity shows the phase; notifications at phase changes. Short-break handling follows #6. | #16, #6 |
-| R-09 | Session history | Local history of sessions, cycles, and intentions in the core, with a simple history view. Encryption at rest follows the decision in #22. | #17, #22, ADR 0004 |
+| R-09 | Session history | Local history of sessions, cycles, and intentions, with a simple history view, encrypted at rest through kafkade-core; the remaining storage decisions are in #22. | #17, #22, ADR 0004 |
 | R-10 | Usage report (J6) | Today and this week on this iPhone: totals, time by app and category, and pickups, labelled as Apple defines them; empty days show an empty state. | #18, #8 |
 | R-11 | Stop all (J7) | Always available in the app; clears every store and stops monitoring; crash-safe and idempotent, finishing pending cleanup on the next launch or callback. | AGENTS.md, ADR 0006, #4, #10 |
 | R-12 | Revoked authorization and reinstall | Detect revoked authorization on launch and foreground, explain calmly, and stop showing blocks as active; recover after re-authorization; behave correctly after delete and reinstall. | #19 |
@@ -85,6 +86,7 @@ These issues carry no requirement of their own; they enable or prove the ones ab
 
 | Issue | Supports |
 | --- | --- |
+| #34 Relicense to AGPL-3.0-only (before any kafkade-core package ships) | R-09 |
 | #2 Rust workspace, UniFFI, `CorkKit`, CI | N-07 |
 | #3 XcodeGen project, extensions, App Group, bundle identifiers | N-10, R-05, R-10 |
 | #4 Device proof | R-01, R-11, N-03 |
@@ -92,7 +94,7 @@ These issues carry no requirement of their own; they enable or prove the ones ab
 | #7 Pause handoff spike | R-07, N-03 |
 | #8 Usage report spike | R-10, N-02 |
 | #9 Extension memory spike | N-06, N-08 |
-| #22 Decide history encryption at rest | R-09 |
+| #22 Decide session history storage on kafkade-core | R-09 |
 
 [#5](https://github.com/kafkade/cork/issues/5) (distribution entitlement request)
 runs in parallel and doesn't gate the Alpha.

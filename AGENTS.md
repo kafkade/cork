@@ -74,7 +74,11 @@ Choose the lightest layer that is safe:
    acceptance criteria. The feature form's "Needs a spec?" checklist lists the
    triggers for layer 3; confirm it during triage. Issues that need a spec carry the
    `spec` label, and each issue's Delivery section lists its requirement IDs. Stage
-   tracking issues carry `release`: completing one cuts a release.
+   tracking issues carry `release`: completing one cuts a release. The current
+   stage's tracking issue is the roadmap issue (`Roadmap: <stage>`, now #26): it
+   orders the work by priority (P0, P1, P2) in its body and sub-issues, and a
+   session's `Session handoff:` issue goes first in it. Keep both orders in step
+   with [docs/roadmap.md](docs/roadmap.md).
 3. **Spec Kit feature** in `specs/NNN-short-name/`, created with `/speckit-specify`,
    `/speckit-plan`, `/speckit-tasks`, and `/speckit-implement`. Required when a change
    touches persisted data or formats (the policy snapshot, session history and its

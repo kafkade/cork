@@ -66,7 +66,8 @@ package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)); the Xcod
 On 2026-12-07 the maintainer accepted ADRs 0001–0006: release stages, Screen Time as
 the only iPhone blocking mechanism, the Rust core boundary, privacy and data, task
 integrations, and rule precedence. Each stage in [docs/roadmap.md](docs/roadmap.md)
-is a GitHub milestone with an ordered tracking issue: Alpha [#26](https://github.com/kafkade/cork/issues/26), Beta [#52](https://github.com/kafkade/cork/issues/52),
+is a GitHub milestone with an ordered tracking issue. The current stage's is the
+roadmap issue, Alpha [#26](https://github.com/kafkade/cork/issues/26) ("Roadmap: Alpha, daily driver"); then Beta [#52](https://github.com/kafkade/cork/issues/52),
 1.0 [#53](https://github.com/kafkade/cork/issues/53), 2.0 [#54](https://github.com/kafkade/cork/issues/54), and 3.0 [#55](https://github.com/kafkade/cork/issues/55).
 
 On 2026-12-14 the maintainer accepted [ADR 0007](docs/adr/0007-core-errors-and-panics.md):

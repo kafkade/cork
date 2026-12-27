@@ -4,6 +4,13 @@ Stages follow [ADR 0001](adr/0001-release-stages-and-roadmap.md) (Accepted). Eac
 stage is a GitHub milestone with an ordered tracking issue, and each item below is one
 PR-sized issue. GitHub is the source of truth for status; this file is a summary.
 
+The current stage's tracking issue is the **roadmap issue**, titled `Roadmap: <stage>`
+(now [#26](https://github.com/kafkade/cork/issues/26)). It orders the work with a priority for each item (P0 gates the stage
+or could strand a user, P1 is stage scope, P2 any time), keeps the same order in its
+sub-issues, and puts any `Session handoff:` issue left by a session first. When a
+stage ships, its roadmap issue closes and the next stage's tracking issue is renamed
+to take its place.
+
 Issues labelled `spec` go through a Spec Kit feature in `specs/` first. Tracking
 issues labelled `release` cut a release when they're complete.
 
@@ -12,7 +19,7 @@ issues labelled `release` cut a release when they're complete.
 Personal daily use on the maintainer's iPhone with development signing. The order
 proves the risky platform behaviour on a real device before building features on it.
 
-[Milestone](https://github.com/kafkade/cork/milestone/1) · tracking issue [#26](https://github.com/kafkade/cork/issues/26) · scope and requirement IDs in [release-alpha.md](release-alpha.md) (approved 2026-12-27) · release 0.1.0, development signing
+[Milestone](https://github.com/kafkade/cork/milestone/1) · roadmap issue [#26](https://github.com/kafkade/cork/issues/26) · scope and requirement IDs in [release-alpha.md](release-alpha.md) (approved 2026-12-27) · release 0.1.0, development signing
 
 ### Foundations and device proof
 
@@ -50,18 +57,20 @@ proves the risky platform behaviour on a real device before building features on
    retry, first group, first session or pause.
 3. [#11](https://github.com/kafkade/cork/issues/11) Groups: create, rename, edit in Apple's picker, delete (clearing their rules).
 4. [#12](https://github.com/kafkade/cork/issues/12) Focus sessions with Live Activity and early end.
-5. [#13](https://github.com/kafkade/cork/issues/13) Custom shield (configuration extension) for block and pause groups.
-6. [#14](https://github.com/kafkade/cork/issues/14) Schedules: weekly windows, overnight windows, overlap with sessions, the
+5. [#14](https://github.com/kafkade/cork/issues/14) Schedules: weekly windows, overnight windows, overlap with sessions, the
    20-activity budget.
-7. [#15](https://github.com/kafkade/cork/issues/15) Pause before opening: pause screen, intention, passes (shipped only if
+6. [#19](https://github.com/kafkade/cork/issues/19) Authorization revoked or app reinstalled: detect, explain, recover (before
+   polish, because it could strand a user).
+7. [#13](https://github.com/kafkade/cork/issues/13) Custom shield (configuration extension) for block and pause groups.
+8. [#15](https://github.com/kafkade/cork/issues/15) Pause before opening: pause screen, intention, passes (shipped only if
    spike 2 passed).
-8. [#16](https://github.com/kafkade/cork/issues/16) Pomodoro cycles: work and breaks, long breaks, Live Activity, notifications.
-9. [#22](https://github.com/kafkade/cork/issues/22) Decide session history storage on kafkade-core: key policy, timing against
-   kafkade-core's phases, backups, and where the storage code lives.
-10. [#17](https://github.com/kafkade/cork/issues/17) Session history, encrypted through kafkade-core's `kafkade-store`, and a
+9. [#16](https://github.com/kafkade/cork/issues/16) Pomodoro cycles: work and breaks, long breaks, Live Activity, notifications.
+10. [#22](https://github.com/kafkade/cork/issues/22) Decide session history storage on kafkade-core: key policy, timing against
+    kafkade-core's phases, backups, and where the storage code lives (after
+    kafkade/kafkade-core#29 adds cork to kafkade-core's roadmap).
+11. [#17](https://github.com/kafkade/cork/issues/17) Session history, encrypted through kafkade-core's `kafkade-store`, and a
     simple history view.
-11. [#18](https://github.com/kafkade/cork/issues/18) Usage report screen.
-12. [#19](https://github.com/kafkade/cork/issues/19) Authorization revoked or app reinstalled: detect, explain, recover.
+12. [#18](https://github.com/kafkade/cork/issues/18) Usage report screen.
 13. [#20](https://github.com/kafkade/cork/issues/20) Brand adoption: app icon, accent colour, display name.
 
 Also in the milestone: [#30](https://github.com/kafkade/cork/issues/30), skipping the slow CI jobs on documentation-only

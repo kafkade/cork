@@ -7,7 +7,7 @@ acceptance criteria of the Alpha milestone issues; it adds no scope. Each issue 
 its requirement IDs in a Delivery section, and issues labelled `spec` go through a
 Spec Kit feature.
 GitHub milestone: [Alpha: Daily driver](https://github.com/kafkade/cork/milestone/1);
-tracking issue [#26](https://github.com/kafkade/cork/issues/26).
+roadmap issue [#26](https://github.com/kafkade/cork/issues/26).
 
 ## Which document governs
 
@@ -15,7 +15,7 @@ tracking issue [#26](https://github.com/kafkade/cork/issues/26).
 | --- | --- |
 | What is in or out of the Alpha, and how readiness is judged | **This file** |
 | Why consequential decisions were made | [ADRs](adr/); stages and ordering in [ADR 0001](adr/0001-release-stages-and-roadmap.md) |
-| Order and status of work | The milestone and tracking issue #26; the [roadmap](roadmap.md) is a summary |
+| Order, priority, and status of work | The milestone and roadmap issue #26; the [roadmap](roadmap.md) is a summary |
 | Approved decisions and open questions | [`PROJECT-BRIEF.md`](../PROJECT-BRIEF.md) |
 | Current product truth | [`PRODUCT.md`](../PRODUCT.md) (its privacy promise is a draft, #23) |
 | Design of risky or multi-PR features | Spec Kit features in `specs/` (see `AGENTS.md`) |

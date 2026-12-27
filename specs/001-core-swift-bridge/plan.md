@@ -160,7 +160,7 @@ No violations to justify.
 | FR-009 | `npm run lint:markdown`; review of `AGENTS.md`, `CONTRIBUTING.md`, `docs/architecture.md` | Pass | `AGENTS.md` (Current state, CI, Validate), `CONTRIBUTING.md` (Checks), `docs/architecture.md` (Targets, Core boundary) updated; `npm run lint:markdown` 0 issues |
 | SC-001 | Fresh clone: `check-rust.sh`, `build-corkkit.sh`, `test-corkkit.sh` (three commands) | Pass | Fresh copy without generated files: `check-rust.sh`, `build-corkkit.sh simulator`, `test-corkkit.sh` all succeeded (2026-12-14, Xcode 27.2, macOS arm64) |
 | SC-002 | Same as FR-002 and FR-004, locally and in CI | Pass | Five Swift tests pass in two passes and the Rust probe tests pass, locally and in PR #29's `Rust` and `CorkKit` jobs ([run](https://github.com/kafkade/cork/actions/runs/49239054179)) |
-| SC-003 | `needs` and result check in `ci.yml`; maintainer pushes a throwaway failing commit (agents can't push) | Pass (local simulation); push check pending | `CI Pass` step run locally: all `success` exits 0; `failure`, `skipped`, `cancelled`, or empty exits 1. A throwaway failing push by the maintainer is still to do |
+| SC-003 | `needs` and result check in `ci.yml`; maintainer pushes a throwaway failing commit (agents can't push) | Pass (local simulation); push check pending | `CI Pass` step run locally: all `success` exits 0; `failure`, `skipped`, `cancelled`, or empty exits 1. The hosted check, a throwaway failing push by the maintainer, is tracked in [#30](https://github.com/kafkade/cork/issues/30) |
 | SC-004 | Same as FR-007 | Pass | Same as FR-007 |
 | SC-005 | `CorkCoreTests` "off the main actor" | Pass | `testCallsRunOffTheMainActor` passed |
 

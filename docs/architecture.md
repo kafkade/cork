@@ -51,8 +51,10 @@ committed. Minimum deployment target: iOS 26.5, for `.openParentalControlsApp`.
   (the shielded app's token and a timestamp) to the App Group, then responding with
   `.openParentalControlsApp`; that response carries no payload, so cork reads the
   request when it opens. Category-only shields have no app token and stay block-only.
-- **History** (sessions, cycles, intentions typed at a pause) is SQLite owned by the
-  core. Encryption at rest is an open question (PROJECT-BRIEF).
+- **History** (sessions, cycles, intentions typed at a pause) is SQLite, encrypted at
+  rest through kafkade-core's `kafkade-store` (decided 2026-12-27). The key policy,
+  timing, backups, and which crate owns the storage code are open in
+  [#22](https://github.com/kafkade/cork/issues/22).
 - **Usage data** stays in the report extension.
 
 ## Timing

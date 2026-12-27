@@ -12,8 +12,8 @@ the family signature. Each app owns one colour; cork's is stone, the family's li
 neutral, beside kento's sumi, the dark one.
 
 Open [preview.html](preview.html) in a browser to see every variation side by side. The
-concept rounds that led here are in [explorations/](explorations/README.md), to be
-archived in [kafkade/brand](https://github.com/kafkade/brand/tree/main/explorations).
+concept rounds that led here are archived in
+[kafkade/brand](https://github.com/kafkade/brand/tree/main/explorations/cork).
 
 ## The mark
 

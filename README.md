@@ -10,8 +10,9 @@
 > Put space between you and your phone. A calm, private, free, and open-source
 > distraction blocker and focus timer for iPhone, by kafkade.
 
-**Status: concept.** There is no app to install yet. The plan for a first testable
-alpha is in [docs/roadmap.md](docs/roadmap.md).
+**Status: building the alpha.** The Rust core and its Swift package exist; there is no
+app to install yet. The plan, from the first testable alpha to 1.0 and later, is in
+[docs/roadmap.md](docs/roadmap.md).
 
 ## What it will do
 
@@ -32,11 +33,12 @@ no tracking; Apple gives the cork app only opaque tokens for the apps you pick.
 | [PRODUCT.md](PRODUCT.md) | Users, purpose, positioning, privacy promise (draft) |
 | [docs/concept.md](docs/concept.md) | The concept: flows, feature map, platform limits, risks |
 | [docs/architecture.md](docs/architecture.md) | Targets, what runs where, timing |
+| [docs/release-alpha.md](docs/release-alpha.md) | The Alpha's scope and requirement IDs |
 | [docs/roadmap.md](docs/roadmap.md) | Alpha, Beta, 1.0, and later |
 | [docs/adr/](docs/adr/) | Architecture decisions |
 | [docs/naming.md](docs/naming.md) | How the name was chosen |
 | [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
-| [brand/explorations/](brand/explorations/README.md) | Logo concept rounds |
+| [kafkade/brand `explorations/cork/`](https://github.com/kafkade/brand/tree/main/explorations/cork) | Logo concept rounds (archived) |
 
 ## License
 

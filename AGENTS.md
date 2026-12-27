@@ -13,9 +13,10 @@ materially affect scope, architecture, privacy, or what gets blocked.
 
 ## Current state
 
-- Concept stage, foundations in progress. The Rust workspace (`crates/cork-core`,
+- Building the alpha, foundations in progress. The Rust workspace (`crates/cork-core`,
   `crates/cork-ffi`) and the `apple/CorkKit` Swift package exist; there is no Xcode
-  project or app yet ([docs/roadmap.md](docs/roadmap.md)).
+  project or app yet ([docs/roadmap.md](docs/roadmap.md)). cork uses kafkade-core for
+  common modules (encrypted storage, backups, sync) rather than its own versions.
 - **cork** is lowercase everywhere: wordmark, display name, docs, and prose, even
   at the start of a sentence. The endorsement line is **by kafkade**.
 - iPhone first. Never add Mac destinations to the iPhone target; the Mac app is a
@@ -71,7 +72,9 @@ Choose the lightest layer that is safe:
    approval and matching updates to the roadmap and milestone.
 2. **Issue:** the default for one PR-sized change, with scope, requirement IDs, and
    acceptance criteria. The feature form's "Needs a spec?" checklist lists the
-   triggers for layer 3; confirm it during triage.
+   triggers for layer 3; confirm it during triage. Issues that need a spec carry the
+   `spec` label, and each issue's Delivery section lists its requirement IDs. Stage
+   tracking issues carry `release`: completing one cuts a release.
 3. **Spec Kit feature** in `specs/NNN-short-name/`, created with `/speckit-specify`,
    `/speckit-plan`, `/speckit-tasks`, and `/speckit-implement`. Required when a change
    touches persisted data or formats (the policy snapshot, session history and its

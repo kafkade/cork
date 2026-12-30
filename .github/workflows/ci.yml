@@ -27,6 +27,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # brand/ holds generated files copied in from upstream; they must match.
+      - name: Check brand files
+        run: shasum -a 256 -c brand/SHA256SUMS
       - name: Install pinned Node
         env:
           NODE_VERSION: 22.23.5

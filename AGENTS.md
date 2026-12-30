@@ -19,6 +19,9 @@ materially affect scope, architecture, privacy, or what gets blocked.
   common modules (encrypted storage, backups, sync) rather than its own versions.
 - **cork** is lowercase everywhere: wordmark, display name, docs, and prose, even
   at the start of a sentence. The endorsement line is **by kafkade**.
+- `brand/` holds generated files drawn upstream by kafkade and copied in. Never edit,
+  add, or regenerate them here; CI checks them against `brand/SHA256SUMS`. Ask the
+  maintainer for any change to the mark or icons.
 - iPhone first. Never add Mac destinations to the iPhone target; the Mac app is a
   separate later stage.
 
@@ -160,9 +163,10 @@ Repository settings, labels, and branch protection are managed with OpenTofu in
 `.github/workflows/ci.yml` is the intended required check; child jobs can change as
 long as they stay in its `needs`. Renaming `CI Pass`, or adding a required check, needs
 the matching change in github-infra, or PRs are blocked. Always flag it. The child
-jobs are `Markdown`, `Rust` (Linux), and `CorkKit` (macOS, iOS simulator). CI has no
-path routing yet: every change runs all three, and Spec Kit paths (`specs/`,
-`.specify/`, `.claude/`) need nothing beyond Markdown lint. Lint covers `specs/` but
+jobs are `Markdown` (which also checks `brand/SHA256SUMS`), `Rust` (Linux), and
+`CorkKit` (macOS, iOS simulator). CI has no path routing yet: every change runs all
+three, and Spec Kit paths (`specs/`, `.specify/`, `.claude/`) need nothing beyond
+Markdown lint. Lint covers `specs/` but
 not the generated `.specify/` and `.claude/` files. Node is pinned in
 `.node-version`, `package.json`, and the workflow (with its checksum); change all
 three together. Rust is pinned by `rust-toolchain.toml` and `Cargo.lock`, and the

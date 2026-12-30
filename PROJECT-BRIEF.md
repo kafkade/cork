@@ -56,10 +56,10 @@ package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)); the Xcod
   issues labelled `release` cut a release.
 - **Brand:** follows the kafkade app system. On 2026-12-07 the maintainer chose the
   mark, the feed's scroll interrupted by the ember dot, on stone `#B7B5AC` (Flexoki
-  base-300), the family's light neutral beside kento's sumi
-  ([brand/brand-guidelines.md](brand/brand-guidelines.md); rounds archived in
-  [kafkade/brand](https://github.com/kafkade/brand/tree/main/explorations/cork)). The
-  family rule now allows one dark and one light neutral ([kafkade/brand#13](https://github.com/kafkade/brand/pull/13)).
+  base-300), the family's light neutral beside kento's sumi. The family rule now allows
+  one dark and one light neutral. Since 2026-12-30 the mark is drawn in kafkade's
+  private brand repository, and `brand/` keeps only the shipped files
+  ([brand/brand-guidelines.md](brand/brand-guidelines.md)).
 
 ## Accepted ADRs
 

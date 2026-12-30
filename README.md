@@ -37,8 +37,7 @@ no tracking; Apple gives the cork app only opaque tokens for the apps you pick.
 | [docs/roadmap.md](docs/roadmap.md) | Alpha, Beta, 1.0, and later |
 | [docs/adr/](docs/adr/) | Architecture decisions |
 | [docs/naming.md](docs/naming.md) | How the name was chosen |
-| [brand/brand-guidelines.md](brand/brand-guidelines.md) | The mark, colour, and assets |
-| [kafkade/brand `explorations/cork/`](https://github.com/kafkade/brand/tree/main/explorations/cork) | Logo concept rounds (archived) |
+| [brand/brand-guidelines.md](brand/brand-guidelines.md) | The logo files and how to use them |
 
 ## License
 

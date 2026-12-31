@@ -43,8 +43,26 @@ The Rust checks run on any host with rustup, which installs the toolchain pinned
 and Xcode with the iOS 26.5 simulator runtime; set `CORK_SIMULATOR` to choose the
 simulator for the tests by name. `build-app.sh` downloads the pinned XcodeGen into
 `target/`, generates `apple/cork.xcodeproj` from `apple/project.yml` (edit that file,
-not the generated project), and builds the app and its extensions unsigned; pass
-`all` to add a device build.
+not the generated project), and builds the app and its extensions unsigned (Release,
+and Debug for the simulator); pass `all` to add a device build.
+
+### Running on an iPhone
+
+Screen Time features only work on a real device, and signing them needs a paid Apple
+Developer team: a free Personal Team can't get the Family Controls entitlement.
+
+1. Turn on Developer Mode on the iPhone (Settings > Privacy & Security > Developer
+   Mode; it appears after the iPhone has been connected to Xcode once) and pair it
+   with your Mac.
+2. Sign Xcode in to your team, and export your team ID in your shell, never in the
+   repository: `export CORK_TEAM_ID=<team ID>`.
+3. Run `bash scripts/run-device.sh`. It builds the Debug app, signs it, installs it
+   on the connected iPhone, and launches it. Set `CORK_DEVICE` to an identifier if
+   more than one iPhone is available.
+
+Debug builds have a **Device proof** screen (top bar) to check authorization, Apple's
+picker, one shield, and **Stop all** on the device (#4). It never ships in Release
+builds.
 
 ## License
 

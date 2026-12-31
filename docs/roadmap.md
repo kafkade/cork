@@ -30,7 +30,7 @@ proves the risky platform behaviour on a real device before building features on
    (done).
 3. [#3](https://github.com/kafkade/cork/issues/3) XcodeGen project: the app, four Screen Time extensions, App Group, Family
    Controls capability, bundle identifiers decided (ADR), and the app built without
-   `cork-ffi`'s test-only `probes` feature.
+   `cork-ffi`'s test-only `probes` feature (done; [ADR 0008](adr/0008-bundle-identifiers.md)).
 4. [#4](https://github.com/kafkade/cork/issues/4) Device proof: development signing on the maintainer's iPhone, individual
    authorization, one group from the picker, one shield applied and cleared, and
    **Stop all**.

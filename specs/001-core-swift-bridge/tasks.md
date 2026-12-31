@@ -25,7 +25,7 @@ every change uncommitted (AGENTS.md, Git policy).
 
 **Purpose**: Toolchain, workspace, and ignore rules.
 
-- [x] T001 Create the workspace manifest in `Cargo.toml`: members `crates/cork-core` and `crates/cork-ffi`; `[workspace.package]` with version `0.1.0`, edition `2024`, license `MIT`, `publish = false`; `[workspace.dependencies]` `uniffi = "0.33.0"` and `thiserror = "2"`; `[profile.release]` `opt-level = "s"`, `lto = "thin"`, and no `panic` key, so it stays `unwind` (research R1, ADR 0007) (verified: bash scripts/check-rust.sh passed 2026-12-14)
+- [x] T001 Create the workspace manifest in `Cargo.toml`: members `crates/cork-core` and `crates/cork-ffi`; `[workspace.package]` with version `0.1.0`, edition `2024`, license `MIT` (now `AGPL-3.0-only`, #34), `publish = false`; `[workspace.dependencies]` `uniffi = "0.33.0"` and `thiserror = "2"`; `[profile.release]` `opt-level = "s"`, `lto = "thin"`, and no `panic` key, so it stays `unwind` (research R1, ADR 0007) (verified: bash scripts/check-rust.sh passed 2026-12-14)
 - [x] T002 [P] Create `rust-toolchain.toml`: channel `1.100.1`, profile `minimal`, components `rustfmt` and `clippy`, targets `aarch64-apple-ios` and `aarch64-apple-ios-sim` (research R2) (verified: rustc 1.100.1 selected; bash scripts/check-rust.sh passed 2026-12-14)
 - [x] T003 [P] Add the generated paths from `contracts/build-and-ci.md` to `.gitignore`: `/apple/CorkKit/Sources/CorkKit/Generated/`, `/apple/CorkKit/CorkFFI.xcframework/`, `/apple/CorkKit/.build/`, `/apple/CorkKit/.swiftpm/` (`/target/` is already there) (D3) (verified: entries added to .gitignore)
 

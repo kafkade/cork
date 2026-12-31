@@ -39,7 +39,10 @@ materially affect scope, architecture, privacy, or what gets blocked.
 5. **Incremental delivery.** Build the requested slice end to end. No speculative
    servers, sync, plugin systems, or platform scaffolds.
 6. **Open source.** Keep code and docs public-ready. Never commit personal data,
-   usage data, secrets, provisioning profiles, or signing credentials.
+   usage data, secrets, provisioning profiles, or signing credentials. cork is
+   AGPL-3.0-only with the [names policy](TRADEMARKS.md). Every new dependency's
+   licence must allow AGPL-3.0, and material from elsewhere is listed in
+   [THIRD_PARTY.md](THIRD_PARTY.md) with its own terms.
 
 Opal, Jomo, and one sec are functional references, not sources of code, copy,
 branding, or assets.

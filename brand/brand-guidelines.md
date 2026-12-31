@@ -34,6 +34,6 @@ fails the build. To propose a change to the mark, open an issue.
 - Don't use the name or marks to suggest that kafkade made, endorses, or supports
   another product.
 
-The code is [MIT](../LICENSE) licensed; that licence doesn't cover the cork and kafkade
-names and marks, which identify kafkade's projects and are not licensed for other
-products.
+The code is licensed [AGPL-3.0-only](../LICENSE); that licence doesn't cover the cork
+and kafkade names and marks. The [names policy](../TRADEMARKS.md) says how they may be
+used.

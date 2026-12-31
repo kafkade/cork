@@ -1,6 +1,6 @@
 # cork: decisions and current state
 
-Updated 2026-12-27. This records what the maintainer has decided. Recommendations
+Updated 2026-12-31. This records what the maintainer has decided. Recommendations
 are not decisions; open questions are listed at the end.
 
 ## Product
@@ -36,9 +36,11 @@ package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)); the Xcod
 - **Stack:** SwiftUI and Apple frameworks for the app and its extensions; a Rust core
   through UniFFI for domain logic, as in rook and brega
   ([ADR 0003](docs/adr/0003-rust-core-boundary.md)).
-- **Licence:** MIT today. Moving to AGPL-3.0-only with the kafkade names policy, as
-  kafkade-core decided for every kafkade app (2026-12-26); it's the next Alpha item,
-  [#34](https://github.com/kafkade/cork/issues/34).
+- **Licence (2026-12-31):** AGPL-3.0-only, with the kafkade
+  [names policy](TRADEMARKS.md), as kafkade-core decided for every kafkade app
+  (2026-12-26); [#34](https://github.com/kafkade/cork/issues/34). It was MIT before,
+  with no release. Outside code isn't accepted until kafkade has a rule for it;
+  material from elsewhere is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 - **kafkade-core (2026-12-27):** cork uses kafkade-core for every common module
   standardised across kafkade apps, such as encrypted storage, backups, and sync.
   Session history is encrypted at rest through `kafkade-store`; the remaining storage

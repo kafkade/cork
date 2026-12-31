@@ -14,7 +14,7 @@ bindings. Local SQLite for session history. No server.
 
 People who want their phone to help them focus rather than pull them away: first the
 maintainer, as a personal daily driver; later anyone, free on the App Store. The
-source is public and MIT-licensed at `kafkade/cork`.
+source is public and AGPL-3.0-only at `kafkade/cork`.
 
 ## Product purpose
 

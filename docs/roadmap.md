@@ -25,8 +25,9 @@ proves the risky platform behaviour on a real device before building features on
 
 1. [#2](https://github.com/kafkade/cork/issues/2) Rust workspace (`cork-core`), UniFFI bindings, `CorkKit`, and CI for Rust
    and an unsigned simulator build (done).
-2. [#34](https://github.com/kafkade/cork/issues/34) Relicense to AGPL-3.0-only with the kafkade names policy, next: cork uses
-   kafkade-core's shared packages, and an app must be relicensed before it ships one.
+2. [#34](https://github.com/kafkade/cork/issues/34) Relicense to AGPL-3.0-only with the kafkade names policy: cork uses
+   kafkade-core's shared packages, and an app must be relicensed before it ships one
+   (done).
 3. [#3](https://github.com/kafkade/cork/issues/3) XcodeGen project: the app, four Screen Time extensions, App Group, Family
    Controls capability, bundle identifiers decided (ADR), and the app built without
    `cork-ffi`'s test-only `probes` feature.

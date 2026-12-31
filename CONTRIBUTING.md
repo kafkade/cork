@@ -5,6 +5,11 @@ doesn't yet. Discussion of the concept, the [roadmap](docs/roadmap.md), and the
 [ADRs](docs/adr/) is welcome in issues. Please discuss changes to scope, privacy,
 architecture, or what gets blocked before opening a pull request.
 
+**Outside code isn't accepted for now.** cork is licensed AGPL-3.0-only, and kafkade
+doesn't have a rule yet for taking in outside code that ships in the App Store
+([why](https://github.com/kafkade/kafkade-core/blob/main/docs/licensing.md#what-it-costs)).
+Bug reports and ideas are welcome as issues.
+
 ## Principles
 
 Keep it on device, calm, and impossible to get stuck in. See
@@ -36,3 +41,11 @@ The Rust checks run on any host with rustup, which installs the toolchain pinned
 `rust-toolchain.toml`. Building and testing `CorkKit` needs Apple Silicon macOS and
 Xcode with the iOS 26.5 simulator runtime; set `CORK_SIMULATOR` to choose the
 simulator by name.
+
+## License
+
+All of cork is licensed [AGPL-3.0-only](LICENSE), following kafkade's
+[licensing decision](https://github.com/kafkade/kafkade-core/blob/main/docs/licensing.md).
+Outside code isn't accepted until there is a rule for it. The cork name, mark and
+icons are covered by the [names policy](TRADEMARKS.md), not by the licence. Material
+from elsewhere keeps its own terms; see [THIRD_PARTY.md](THIRD_PARTY.md).

@@ -41,5 +41,11 @@ no tracking; Apple gives the cork app only opaque tokens for the apps you pick.
 
 ## License
 
-[MIT](LICENSE). The cork and kafkade names and marks identify kafkade's projects
-and are not licensed for other products.
+[AGPL-3.0-only](LICENSE), all of cork. Anyone who distributes a changed version
+must offer its source. The cork name, mark and icons aren't part of the licence;
+see the [names policy](TRADEMARKS.md). Material from elsewhere, such as Spec Kit,
+keeps its own terms; see [THIRD_PARTY.md](THIRD_PARTY.md). cork has made no
+release, so nothing was ever released under its earlier MIT licence.
+
+Why: kafkade's [licensing decision](https://github.com/kafkade/kafkade-core/blob/main/docs/licensing.md),
+applied to cork on 2026-12-31.

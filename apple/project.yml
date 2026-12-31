@@ -1,0 +1,103 @@
+# XcodeGen project for cork (specs/002-ios-app-project). Generate it with
+# `bash scripts/build-app.sh`; the generated apple/cork.xcodeproj isn't committed.
+# Bundle identifiers are permanent (ADR 0008). iPhone only, no Mac destinations
+# (N-10). Signing is added locally in #4; nothing here names a team or profile.
+name: cork
+
+options:
+  deploymentTarget:
+    iOS: "26.5"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SUPPORTS_MACCATALYST: NO
+    SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+    # CorkFFI.xcframework has only an arm64 simulator slice.
+    EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+    GENERATE_INFOPLIST_FILE: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+# XcodeGen's iOS preset sets TARGETED_DEVICE_FAMILY "1,2" on each target, so
+# iPhone-only is applied per target.
+settingGroups:
+  iPhoneOnly:
+    TARGETED_DEVICE_FAMILY: "1"
+
+packages:
+  CorkKit:
+    path: CorkKit
+
+targets:
+  cork:
+    type: application
+    platform: iOS
+    sources:
+      - path: cork
+    settings:
+      groups: [iPhoneOnly]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.cork
+        PRODUCT_NAME: cork
+        CODE_SIGN_ENTITLEMENTS: cork/cork.entitlements
+        INFOPLIST_KEY_CFBundleDisplayName: cork
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+    dependencies:
+      - package: CorkKit
+      - target: CorkMonitor
+      - target: CorkShieldConfiguration
+      - target: CorkShieldAction
+      - target: CorkReport
+
+  CorkMonitor:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CorkMonitor
+    settings:
+      groups: [iPhoneOnly]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.cork.monitor
+        INFOPLIST_FILE: CorkMonitor/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CorkMonitor/CorkMonitor.entitlements
+
+  CorkShieldConfiguration:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CorkShieldConfiguration
+    settings:
+      groups: [iPhoneOnly]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.cork.shield
+        INFOPLIST_FILE: CorkShieldConfiguration/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CorkShieldConfiguration/CorkShieldConfiguration.entitlements
+
+  CorkShieldAction:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CorkShieldAction
+    settings:
+      groups: [iPhoneOnly]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.cork.shield-action
+        INFOPLIST_FILE: CorkShieldAction/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CorkShieldAction/CorkShieldAction.entitlements
+
+  # An ExtensionKit extension, embedded in cork.app/Extensions/ (research R4).
+  CorkReport:
+    type: extensionkit-extension
+    platform: iOS
+    sources:
+      - path: CorkReport
+    settings:
+      groups: [iPhoneOnly]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kafkade.cork.report
+        INFOPLIST_FILE: CorkReport/Info.plist
+        CODE_SIGN_ENTITLEMENTS: CorkReport/CorkReport.entitlements

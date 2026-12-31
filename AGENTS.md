@@ -14,8 +14,10 @@ materially affect scope, architecture, privacy, or what gets blocked.
 ## Current state
 
 - Building the alpha, foundations in progress. The Rust workspace (`crates/cork-core`,
-  `crates/cork-ffi`) and the `apple/CorkKit` Swift package exist; there is no Xcode
-  project or app yet ([docs/roadmap.md](docs/roadmap.md)). cork uses kafkade-core for
+  `crates/cork-ffi`), the `apple/CorkKit` Swift package, and the iPhone project
+  (`apple/project.yml`: a placeholder app and four extension stubs) exist; no feature
+  is built yet ([docs/roadmap.md](docs/roadmap.md)). Bundle identifiers are permanent
+  ([ADR 0008](docs/adr/0008-bundle-identifiers.md)). cork uses kafkade-core for
   common modules (encrypted storage, backups, sync) rather than its own versions.
 - **cork** is lowercase everywhere: wordmark, display name, docs, and prose, even
   at the start of a sentence. The endorsement line is **by kafkade**.
@@ -167,13 +169,15 @@ Repository settings, labels, and branch protection are managed with OpenTofu in
 long as they stay in its `needs`. Renaming `CI Pass`, or adding a required check, needs
 the matching change in github-infra, or PRs are blocked. Always flag it. The child
 jobs are `Markdown` (which also checks `brand/SHA256SUMS`), `Rust` (Linux), and
-`CorkKit` (macOS, iOS simulator). CI has no path routing yet: every change runs all
+`Apple` (macOS: the `CorkKit` tests on an iOS simulator, then the app built unsigned
+for the simulator and a device). CI has no path routing yet: every change runs all
 three, and Spec Kit paths (`specs/`, `.specify/`, `.claude/`) need nothing beyond
 Markdown lint. Lint covers `specs/` but
 not the generated `.specify/` and `.claude/` files. Node is pinned in
 `.node-version`, `package.json`, and the workflow (with its checksum); change all
 three together. Rust is pinned by `rust-toolchain.toml` and `Cargo.lock`, and the
-`CorkKit` job selects Xcode by path; it installs nothing else.
+`Apple` job selects Xcode by path. Its only download is XcodeGen, pinned by version
+and SHA-256 in `scripts/install-xcodegen.sh`.
 
 `package.json` overrides `katex` to `^0.18.2` (a low-severity advisory below 0.18.2):
 `markdownlint-cli2` 0.24.2 reaches it through `micromark-extension-math`, which still
@@ -194,9 +198,15 @@ Architecture decisions live in `docs/adr/NNNN-short-title.md` with a status
 npm ci --ignore-scripts --no-fund --no-audit
 npm run lint:markdown
 bash scripts/check-rust.sh            # fmt, clippy -D warnings, tests (any host)
-bash scripts/build-corkkit.sh         # Apple Silicon macOS: bindings + CorkFFI.xcframework
+bash scripts/build-corkkit.sh simulator --probes  # Apple Silicon macOS: core for the CorkKit tests
 bash scripts/test-corkkit.sh          # CorkKit tests on an iOS 26.5 simulator
+bash scripts/build-app.sh             # project, then app + extensions unsigned; checks the bundle
 ```
+
+`build-corkkit.sh` leaves out the test-only `probes` unless given `--probes`, and
+`build-app.sh` always rebuilds the core without them, then fails if a probe symbol
+reaches the app or the core reaches an extension (`scripts/check-app-bundle.sh`).
+The generated `apple/cork.xcodeproj` is ignored; change `apple/project.yml`.
 
 `CORK_SIMULATOR` picks the simulator by name (default `iPhone 17 Pro`). Other
 kafkade projects share that simulator, so run cork's tests on a dedicated one, for

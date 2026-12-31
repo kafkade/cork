@@ -56,10 +56,12 @@ jobs:
       - run: rustup show
       - run: bash scripts/check-rust.sh
 
-  corkkit:
-    name: CorkKit
+  # CorkKit tests (with the test-only probes), then the app and its extensions,
+  # built unsigned for the simulator and a device without the probes.
+  apple:
+    name: Apple
     runs-on: macos-26
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
@@ -71,13 +73,14 @@ jobs:
           xcodebuild -version
           rustup show
           xcrun simctl list runtimes
-      - run: bash scripts/build-corkkit.sh simulator
+      - run: bash scripts/build-corkkit.sh simulator --probes
       - run: bash scripts/test-corkkit.sh
+      - run: bash scripts/build-app.sh all
 
   ci-pass:
     name: CI Pass
     if: always()
-    needs: [markdown, rust, corkkit]
+    needs: [markdown, rust, apple]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

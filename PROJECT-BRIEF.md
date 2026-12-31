@@ -11,7 +11,8 @@ space of Opal, Jomo, and one sec, with a built-in focus (Pomodoro) timer. The
 concept is in [docs/concept.md](docs/concept.md).
 
 Stage: **building the alpha.** The Rust core, its UniFFI bindings, the `CorkKit` Swift
-package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)); the Xcode project and app come next ([#3](https://github.com/kafkade/cork/issues/3)).
+package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)), and the iPhone project builds a placeholder app with
+four extension stubs ([#3](https://github.com/kafkade/cork/issues/3)); the device proof comes next ([#4](https://github.com/kafkade/cork/issues/4)).
 
 ## Decisions
 
@@ -33,6 +34,10 @@ package, and CI exist ([#2](https://github.com/kafkade/cork/issues/2)); the Xcod
   sessions. Tasks are optional and arrive later from brega, Apple Reminders, Things,
   or TickTick. brega already credits task focus time, so linked time needs a single
   owner before task links ship ([ADR 0005](docs/adr/0005-task-integrations.md)).
+- **Bundle identifiers (2026-12-31):** `com.kafkade.cork`; extensions
+  `com.kafkade.cork.monitor`, `.shield`, `.shield-action`, and `.report`; App Group
+  `group.com.kafkade.cork`, on every target except the report extension. Permanent
+  ([ADR 0008](docs/adr/0008-bundle-identifiers.md), Proposed).
 - **Stack:** SwiftUI and Apple frameworks for the app and its extensions; a Rust core
   through UniFFI for domain logic, as in rook and brega
   ([ADR 0003](docs/adr/0003-rust-core-boundary.md)).
@@ -81,15 +86,12 @@ The repository is public at `kafkade/cork`, managed by `github-infra/repos/cork`
 
 ## Open questions
 
-1. Bundle identifiers (`com.kafkade.cork`, its extensions, and
-   `group.com.kafkade.cork` proposed; permanent once chosen), decided in
-   [#3](https://github.com/kafkade/cork/issues/3).
-2. Session history storage on kafkade-core: key policy, timing against
+1. Session history storage on kafkade-core: key policy, timing against
    kafkade-core's phases, iCloud and device backups, and where the storage code
    lives: [#22](https://github.com/kafkade/cork/issues/22).
-3. Which macOS blocking mechanism to research for 2.0: [#24](https://github.com/kafkade/cork/issues/24).
-4. The privacy promise in `PRODUCT.md` is draft copy, not approved, and waits for
+2. Which macOS blocking mechanism to research for 2.0: [#24](https://github.com/kafkade/cork/issues/24).
+3. The privacy promise in `PRODUCT.md` is draft copy, not approved, and waits for
    [#22](https://github.com/kafkade/cork/issues/22)'s backup decision: [#23](https://github.com/kafkade/cork/issues/23).
-5. specs/001-core-swift-bridge: the proposed revision mapping every non-`CoreError`
+4. specs/001-core-swift-bridge: the proposed revision mapping every non-`CoreError`
    failure to `coreUnavailable` awaits approval; the hosted SC-003 check moved to
    [#30](https://github.com/kafkade/cork/issues/30).

@@ -10,8 +10,8 @@
 > Put space between you and your phone. A calm, private, free, and open-source
 > distraction blocker and focus timer for iPhone, by kafkade.
 
-**Status: building the alpha.** The Rust core and its Swift package exist; there is no
-app to install yet. The plan, from the first testable alpha to 1.0 and later, is in
+**Status: building the alpha.** The Rust core and a placeholder iPhone app build; there
+is nothing to install yet. The plan, from the first testable alpha to 1.0 and later, is in
 [docs/roadmap.md](docs/roadmap.md).
 
 ## What it will do

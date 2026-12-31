@@ -1,6 +1,6 @@
 # ADR 0008: Bundle identifiers and App Group
 
-Status: Proposed. Date: 2026-12-31.
+Status: Accepted. Date: 2026-12-31.
 
 ## Context
 

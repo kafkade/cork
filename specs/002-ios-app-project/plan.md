@@ -4,7 +4,7 @@
 
 **Input**: Feature specification from `specs/002-ios-app-project/spec.md`
 
-**Status**: Accepted 2026-12-31. Implementation authorized 2026-12-31.
+**Status**: Implemented 2026-12-31 (#62). Accepted and implementation authorized 2026-12-31.
 
 ## Summary
 
@@ -163,17 +163,17 @@ No violations to justify.
 | FR-007 | Review of the four stub files against [contracts/project.md](contracts/project.md) | Pass | Review (T025): no App Group, store, logging, or network calls; the shield action only calls `completionHandler(.close)` |
 | FR-008 | Quickstart §2 screenshot; review: no FamilyControls, ManagedSettings, or DeviceActivity calls in `apple/cork/` | Pass | Launch on "cork iPhone 17 Pro" (iOS 26.5) shows `cork` and `0.1.0`; no Screen Time calls in `apple/cork/` |
 | FR-009 | `build-app.sh` on this Mac; review of the host guard (exit 2 off Apple Silicon macOS; can't run here); with a corrupted `target/tools` XcodeGen, `install-xcodegen.sh` replaces it or stops on the checksum (T014) | Pass | `build-app.sh` and `build-app.sh all` exit 0; a wrong checksum exits 1 and leaves nothing; an emptied binary is re-downloaded; host guard reviewed (exit 2; can't run on this Mac) |
-| FR-010 | PR CI run: `Apple` and `CI Pass` pass; `grep -n "uses:" .github/workflows/ci.yml` shows only `actions/checkout` | Pass locally; hosted run pending | `apple` job (Apple) runs the three scripts; `ci-pass` needs `[markdown, rust, apple]`; only `actions/checkout` (3×). The same sequence passed locally; the hosted run needs the maintainer's push |
-| FR-011 | `docs/adr/0008-bundle-identifiers.md` exists, Proposed until the maintainer accepts it | Pass (Proposed) | `docs/adr/0008-bundle-identifiers.md` matches the built identifiers; acceptance is SC-007 |
+| FR-010 | PR CI run: `Apple` and `CI Pass` pass; `grep -n "uses:" .github/workflows/ci.yml` shows only `actions/checkout` | Pass | Local sequence passed; on PR #62 `Markdown`, `Rust`, `Apple` (macos-26, Xcode 26.6), and `CI Pass` all passed ([Apple run](https://github.com/kafkade/cork/actions/runs/53019037860/job/164167371217)); only `actions/checkout` (3×) |
+| FR-011 | `docs/adr/0008-bundle-identifiers.md` exists, Proposed until the maintainer accepts it | Pass | `docs/adr/0008-bundle-identifiers.md` matches the built identifiers; accepted 2026-12-31 |
 | FR-012 | `npm run lint:markdown`; review of the listed docs | Pass | `AGENTS.md`, `CONTRIBUTING.md`, `README.md`, `docs/architecture.md`, `PROJECT-BRIEF.md` updated; `npm run lint:markdown` 0 issues in 44 files |
 | FR-013 | `git grep -n -E "DEVELOPMENT_TEAM\|PROVISIONING_PROFILE\|CODE_SIGN_IDENTITY" apple/` finds nothing; build succeeds unsigned | Pass | `git grep` for `DEVELOPMENT_TEAM`, `PROVISIONING_PROFILE`, `CODE_SIGN_IDENTITY` in `apple/` finds nothing; builds run with `CODE_SIGNING_ALLOWED=NO` |
 | SC-001 | Fresh copy without ignored files: `bash scripts/build-app.sh` (one command) | Pass | Copy of the tracked tree without ignored files: `bash scripts/build-app.sh` alone exit 0 in 44 s |
 | SC-002 | Quickstart §2 on `cork iPhone 17 Pro` (iOS 26.5) | Pass | `simctl install` and `launch` on "cork iPhone 17 Pro" (iOS 26.5): running, screenshot shows `cork` and `0.1.0` (2026-12-31, Xcode 27.3) |
 | SC-003 | Quickstart §3, clean and after a `--probes` build | Pass | As FR-005: zero probe symbols on a clean build and right after `build-corkkit.sh simulator --probes` |
 | SC-004 | `build-app.sh` symbol scan, extension half | Pass | As FR-006 |
-| SC-005 | `ci.yml` `needs: [markdown, rust, apple]`; a local build with a deliberate syntax error in an extension exits non-zero | Pass locally; hosted run pending | `needs: [markdown, rust, apple]`; a syntax error in `MonitorExtension.swift` makes `build-app.sh` exit 65, which fails `Apple` and so `CI Pass` |
+| SC-005 | `ci.yml` `needs: [markdown, rust, apple]`; a local build with a deliberate syntax error in an extension exits non-zero | Pass | `needs: [markdown, rust, apple]`; a syntax error in `MonitorExtension.swift` makes `build-app.sh` exit 65, which fails `Apple` and so `CI Pass`; hosted `Apple` and `CI Pass` passed on PR #62 ([run](https://github.com/kafkade/cork/actions/runs/53019037860/job/164167371217)) |
 | SC-006 | `build-app.sh` settings check; `git status --short` after a build shows nothing generated | Pass | As FR-003 and FR-004; generated project, `target/`, and `CorkKit` outputs only appear as ignored |
-| SC-007 | Maintainer accepts ADR 0008 | Pending | Awaiting the maintainer's acceptance of ADR 0008 |
+| SC-007 | Maintainer accepts ADR 0008 | Pass | Accepted by the maintainer on 2026-12-31 |
 
 ## Revisions
 
@@ -192,3 +192,4 @@ No violations to justify.
 | 2026-12-31 | Plan | Accepted by the maintainer ("accept plan revision") |
 | 2026-12-31 | Revision (post-analysis) | Approved by the maintainer ("apply") |
 | 2026-12-31 | Implementation | Authorized by the maintainer (invoked `/speckit-implement`) |
+| 2026-12-31 | ADR 0008 | Accepted by the maintainer |

@@ -37,7 +37,7 @@ four extension stubs ([#3](https://github.com/kafkade/cork/issues/3)); the devic
 - **Bundle identifiers (2026-12-31):** `com.kafkade.cork`; extensions
   `com.kafkade.cork.monitor`, `.shield`, `.shield-action`, and `.report`; App Group
   `group.com.kafkade.cork`, on every target except the report extension. Permanent
-  ([ADR 0008](docs/adr/0008-bundle-identifiers.md), Proposed).
+  ([ADR 0008](docs/adr/0008-bundle-identifiers.md), accepted 2026-12-31).
 - **Stack:** SwiftUI and Apple frameworks for the app and its extensions; a Rust core
   through UniFFI for domain logic, as in rook and brega
   ([ADR 0003](docs/adr/0003-rust-core-boundary.md)).
@@ -80,6 +80,10 @@ roadmap issue, Alpha [#26](https://github.com/kafkade/cork/issues/26) ("Roadmap:
 On 2026-12-14 the maintainer accepted [ADR 0007](docs/adr/0007-core-errors-and-panics.md):
 every core export returns a `Result`, and a Rust panic makes the core unavailable for
 the rest of the process instead of crashing the app.
+
+On 2026-12-31 the maintainer accepted [ADR 0008](docs/adr/0008-bundle-identifiers.md):
+the bundle identifiers and the App Group are permanent, and the report extension
+stays out of the App Group.
 
 The repository is public at `kafkade/cork`, managed by `github-infra/repos/cork`, with
 `CI Pass` required on `main`.

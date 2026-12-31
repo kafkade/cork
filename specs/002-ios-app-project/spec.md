@@ -4,7 +4,7 @@
 
 **Created**: 2026-12-31
 
-**Status**: Accepted
+**Status**: Implemented
 
 **Input**: Issue [#3](https://github.com/kafkade/cork/issues/3): "XcodeGen project with
 the app, four Screen Time extensions, and the App Group"
@@ -320,3 +320,4 @@ probe symbols, and no extension binary contains the core or `CorkKit`.
 | 2026-12-31 | Decision D1 | Maintainer chose D1: A (the proposed bundle identifiers) |
 | 2026-12-31 | Decisions D2–D5 | Maintainer chose the recommendations: D2: B, D3: B, D4: B, D5: B |
 | 2026-12-31 | Spec | Accepted by the maintainer, who moved to planning ("go with your recommendations and /speckit-plan") |
+| 2026-12-31 | Implemented | Merged in #62; ADR 0008 accepted by the maintainer |

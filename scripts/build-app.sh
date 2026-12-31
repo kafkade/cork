@@ -3,8 +3,8 @@
 # its four extensions unsigned (specs/002-ios-app-project). It always rebuilds the
 # core without the test-only probes first, so a probe build left by the CorkKit tests
 # can't reach the app (ADR 0007). Everything it writes is ignored by Git.
-#   simulator (default): the iOS simulator
-#   all: the simulator and a generic iOS device
+#   simulator (default): the iOS simulator (Release and Debug)
+#   all: also a generic iOS device (Release)
 set -euo pipefail
 
 MODE="${1:-simulator}"
@@ -82,20 +82,25 @@ if errors:
 print("Project settings check passed: 5 targets, identifiers, iOS 26.5, iPhone only, entitlements.")
 PY
 
-DESTINATIONS=("generic/platform=iOS Simulator")
-PRODUCTS=(Release-iphonesimulator)
+# Release for each destination; Debug for the simulator too, so the Debug-only
+# device proof screen (#4) is compiled on every build.
+BUILDS=("Release|generic/platform=iOS Simulator|Release-iphonesimulator"
+  "Debug|generic/platform=iOS Simulator|Debug-iphonesimulator")
 if [[ "$MODE" == all ]]; then
-  DESTINATIONS+=("generic/platform=iOS")
-  PRODUCTS+=(Release-iphoneos)
+  BUILDS+=("Release|generic/platform=iOS|Release-iphoneos")
 fi
-for destination in "${DESTINATIONS[@]}"; do
-  xcodebuild -project "$PROJECT" -scheme cork -configuration Release \
+for build in "${BUILDS[@]}"; do
+  IFS='|' read -r configuration destination products <<<"$build"
+  xcodebuild -project "$PROJECT" -scheme cork -configuration "$configuration" \
     -destination "$destination" -derivedDataPath "$DERIVED" \
     CODE_SIGNING_ALLOWED=NO build -quiet
-done
-for products in "${PRODUCTS[@]}"; do
-  bash scripts/check-app-bundle.sh "$DERIVED/Build/Products/$products/cork.app"
-done
-for products in "${PRODUCTS[@]}"; do
-  printf 'Built %s\n' "$DERIVED/Build/Products/$products/cork.app"
+  app="$DERIVED/Build/Products/$products/cork.app"
+  bash scripts/check-app-bundle.sh "$app"
+  # The device proof screen must never reach a Release build.
+  if [[ "$configuration" == Release ]] &&
+    grep -q DeviceProof <<<"$(nm -a "$app/cork" 2>/dev/null || true)"; then
+    printf '%s contains the Debug-only device proof screen.\n' "$app" >&2
+    exit 1
+  fi
+  printf 'Built %s\n' "$app"
 done

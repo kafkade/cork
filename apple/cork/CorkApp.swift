@@ -5,7 +5,16 @@ import SwiftUI
 struct CorkApp: App {
     var body: some Scene {
         WindowGroup {
+            #if DEBUG
+            NavigationStack {
+                PlaceholderView()
+                    .toolbar {
+                        NavigationLink("Device proof") { DeviceProofView() }
+                    }
+            }
+            #else
             PlaceholderView()
+            #endif
         }
     }
 }

@@ -206,7 +206,12 @@ bash scripts/build-app.sh             # project, then app + extensions unsigned;
 `build-corkkit.sh` leaves out the test-only `probes` unless given `--probes`, and
 `build-app.sh` always rebuilds the core without them, then fails if a probe symbol
 reaches the app or the core reaches an extension (`scripts/check-app-bundle.sh`).
-The generated `apple/cork.xcodeproj` is ignored; change `apple/project.yml`.
+It also builds Debug for the simulator, so Debug-only code compiles in CI, and fails
+if the Debug-only device proof screen (#4) reaches a Release build. The generated
+`apple/cork.xcodeproj` is ignored; change `apple/project.yml`.
+`bash scripts/run-device.sh` signs a Debug build with `CORK_TEAM_ID` from the
+maintainer's shell and runs it on a connected iPhone; never write the team ID into
+the repository.
 
 `CORK_SIMULATOR` picks the simulator by name (default `iPhone 17 Pro`). Other
 kafkade projects share that simulator, so run cork's tests on a dedicated one, for
